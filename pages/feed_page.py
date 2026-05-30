@@ -25,21 +25,20 @@ class FeedPage(BasePage):
     
     @allure.step("Ожидать увеличения счетчика 'Выполнено за все время'")
     def wait_for_all_time_counter_to_increase(self, before_value, timeout=15):
-        self._wait(
-            lambda driver: int(driver.find_element(*FeedPageLocators.TOTAL_ORDERS_ALL_TIME).text.replace(' ', '')) > before_value,
-            timeout=timeout
-        )  
+        self.wait_for_text_value_to_be_greater_than(
+            FeedPageLocators.TOTAL_ORDERS_ALL_TIME, 
+            before_value, 
+            timeout
+        )
     
     @allure.step("Ожидать увеличения счетчика 'Выполнено за сегодня'")
     def wait_for_today_counter_to_increase(self, before_value, timeout=15):
-        self._wait(
-            lambda driver: int(driver.find_element(*FeedPageLocators.TOTAL_ORDERS_TODAY).text.replace(' ', '')) > before_value,
-            timeout=timeout
-        )  
+        self.wait_for_text_value_to_be_greater_than(
+            FeedPageLocators.TOTAL_ORDERS_TODAY, 
+            before_value, 
+            timeout
+        )
     
     @allure.step("Ожидать появления раздела 'В работе'")
     def wait_for_in_progress_section(self, order_number, timeout=15):
-        self._wait(
-            EC.presence_of_element_located(FeedPageLocators.IN_PROGRESS_SECTION),
-            timeout=timeout
-        )  
+        self.find_element(FeedPageLocators.IN_PROGRESS_SECTION).is_displayed()

@@ -110,5 +110,5 @@ class TestFeedFunctionality:
                 f"Номер заказа '{order_number}' не найден ни в одном из номеров в разделе 'В работе'. "
                 f"Найдены: {orders_in_progress}"
             )
-            
+        
             

@@ -15,6 +15,14 @@ class BasePage:
 
     def _wait(self, condition, timeout=10, message=""):
         return WebDriverWait(self.browser, timeout).until(condition, message)
+    
+    @allure.step("Ожидать, пока числовое значение элемента {locator} станет больше {before_value}")
+    def wait_for_text_value_to_be_greater_than(self, locator, before_value, timeout=15):
+        return self._wait(
+            lambda browser: int(browser.find_element(*locator).text.replace(' ', '')) > before_value,
+            timeout=timeout,
+            message=f"Значение элемента {locator} не превысило {before_value} за {timeout} сек"
+        )
 
     @allure.step("Найти элемент {locator}")
     def find_element(self, locator, timeout=10):
@@ -133,5 +141,3 @@ class BasePage:
             source_element,
             target_element
         )
-
-          
